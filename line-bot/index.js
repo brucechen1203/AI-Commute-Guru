@@ -1,5 +1,6 @@
 const express = require('express');
 const line = require('@line/bot-sdk');
+const { spawn } = require('child_process');
 require('dotenv').config();
 
 const config = {
@@ -10,7 +11,30 @@ const config = {
 const client = new line.Client(config);
 const app = express();
 
-// LINE webhook 接收
+// 調用 Python 聊天功能
+async function callPythonChat(message) {
+  return new Promise((resolve, reject) => {
+    const pythonProcess = spawn('python', ['chat_bridge.py', message]);
+    let result = '';
+
+    pythonProcess.stdout.on('data', (data) => {
+      result += data.toString();
+    });
+
+    pythonProcess.stderr.on('data', (data) => {
+      console.error(`Python Error: ${data}`);
+    });
+
+    pythonProcess.on('close', (code) => {
+      if (code !== 0) {
+        reject(`Python process exited with code ${code}`);
+        return;
+      }
+      resolve(result.trim());
+    });
+  });
+}
+
 app.post('/webhook', line.middleware(config), (req, res) => {
   Promise.all(req.body.events.map(handleEvent))
     .then(result => res.json(result))
@@ -20,19 +44,26 @@ app.post('/webhook', line.middleware(config), (req, res) => {
     });
 });
 
-// 處理訊息
 async function handleEvent(event) {
   if (event.type !== 'message' || event.message.type !== 'text') {
     return Promise.resolve(null);
   }
 
-  const userMessage = event.message.text;
-  const replyText = `你說的是：「${userMessage}」\n很快我會幫你推薦一條最綠的通勤路線 🌱`;
+  try {
+    const userMessage = event.message.text;
+    const aiResponse = await callPythonChat(userMessage);
 
-  return client.replyMessage(event.replyToken, {
-    type: 'text',
-    text: replyText,
-  });
+    return client.replyMessage(event.replyToken, {
+      type: 'text',
+      text: aiResponse
+    });
+  } catch (error) {
+    console.error('Error:', error);
+    return client.replyMessage(event.replyToken, {
+      type: 'text',
+      text: '抱歉，系統暫時無法回應，請稍後再試。'
+    });
+  }
 }
 
 const port = process.env.PORT || 3000;
