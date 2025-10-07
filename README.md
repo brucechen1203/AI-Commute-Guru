@@ -1,101 +1,107 @@
-# AI Commute Guru - 綠色交通智慧平台
+# AI Commute Guru - 永續交通智慧平台
 
-一個整合即時交通資訊、AI 智慧預測與綠色點數系統的交通管理平台，幫助使用者做出更環保、更智慧的出行選擇。
+一個整合 LINE Bot 和網頁應用的智慧交通解決方案，幫助使用者做出更環保、更智慧的出行選擇。本專案參加 2025 技職盃 MAKERTHON #黑客松【永續交通小幫手】主題。
 
-## ✨ 主要功能
+## 🌟 專案特色
 
-### 🗺️ 即時交通資訊
-- 整合公車、捷運、接駁車等即時動態資訊
-- 互動式地圖顯示，提供擁擠度資訊
-- 即時路線規劃與導航
+本專案分為兩個主要部分：LINE Bot 服務和網頁平台，提供全方位的永續交通解決方案。
 
-### 🧠 AI 智慧預測
-- 根據歷史與即時資料預測尖峰時段
-- 分析擁擠路線並提供避開建議
-- 推薦最佳綠色出行方案
+### 📱 LINE Bot 服務
+- 快速查詢交通資訊
+- AI 智慧對話
+- 個人化路線推薦
+- 即時路況通報
+- 環保運輸建議
 
-### 🌱 綠色點數存摺
-- 搭乘大眾運輸累積減碳點數
-- 點數兌換商品或優惠
-- 社交排行榜功能
-
-### 👤 個人化功能
-- 使用者個人檔案管理
-- 常用路線儲存
-- 出行歷史記錄
+### 🖥️ 網頁平台
+- 即時交通資訊整合
+- AI 智慧預測分析
+- 綠色點數獎勵系統
+- 個人化出行管理
+- 互動式地圖顯示
 
 ## 🛠️ 技術架構
 
-- **框架**: Next.js 15.3.1 (App Router)
-- **UI 組件**: React 19、Radix UI、Tailwind CSS
-- **地圖**: Leaflet、React Leaflet
-- **圖表**: Recharts
-- **圖示**: Lucide React
-- **類型檢查**: TypeScript
+### LINE Bot 服務 (`/line-bot`)
+- **主要框架**: Flask
+- **AI 模型**: OpenAI
+- **部署平台**: Render
+- **詳細文檔**: [LINE Bot README](./line-bot/README.md)
 
-## 📦 安裝與啟動
+### 網頁平台 (`/web`)
+- **框架**: Next.js 15.3.1
+- **前端技術**: React 19, Tailwind CSS, TypeScript
+- **地圖整合**: Leaflet
+- **詳細文檔**: [Web Platform README](./web/README.md)
 
-### 安裝依賴
+## 📂 專案結構
 
+```
+AI-Commute-Guru/
+├── line-bot/          # LINE Bot 服務
+│   ├── app.py        # 主應用程式
+│   ├── chat.py       # 聊天邏輯
+│   └── requirements.txt
+├── web/              # 網頁平台
+│   ├── app/         # Next.js 頁面
+│   ├── components/  # React 組件
+│   └── public/      # 靜態資源
+└── README.md
+```
+
+## 🚀 快速開始
+
+### LINE Bot 服務
+1. 進入 line-bot 目錄
+```bash
+cd line-bot
+```
+
+2. 安裝依賴
+```bash
+pip install -r requirements.txt
+```
+
+3. 設定環境變數
+```bash
+# 創建 .env 文件並填入以下資訊
+LINE_CHANNEL_ACCESS_TOKEN=your_access_token
+LINE_CHANNEL_SECRET=your_channel_secret
+OPENAI_API_KEY=your_openai_api_key
+```
+
+### 網頁平台
+1. 進入 web 目錄
+```bash
+cd web
+```
+
+2. 安裝依賴
 ```bash
 npm install
-# 或
-yarn install
-# 或
-pnpm install
 ```
 
-### 開發模式
-
+3. 啟動開發服務器
 ```bash
 npm run dev
-# 或
-yarn dev
-# 或
-pnpm dev
 ```
 
-開啟瀏覽器訪問 [http://localhost:3000](http://localhost:3000) 查看應用程式。
+## 🌐 部署指南
 
-### 建置生產版本
+### LINE Bot 部署 (Render)
+詳細部署步驟請參考 [LINE Bot README](./line-bot/README.md)
 
-```bash
-npm run build
-npm run start
-```
+### 網頁平台部署 (Vercel)
+詳細部署步驟請參考 [Web Platform README](./web/README.md)
 
-### Linting
+## 🌱 永續發展目標
 
-```bash
-npm run lint
-```
+本專案致力於實現聯合國永續發展目標 (SDGs) 中的：
+- 目標 11：永續城市與社區
+- 目標 13：氣候行動
 
-## 📁 專案結構
-
-```
-ai-commute-guru/
-├── app/                      # Next.js App Router 頁面
-│   ├── traffic/             # 即時交通資訊頁面
-│   ├── ai-prediction/       # AI 智慧預測頁面
-│   ├── green-points/        # 綠色點數頁面
-│   ├── profile/             # 個人檔案頁面
-│   └── page.tsx             # 首頁
-├── components/              # React 組件
-│   └── ui/                  # UI 基礎組件
-├── public/                  # 靜態資源
-└── package.json
-```
-
-## 🚀 部署
-
-推薦使用 [Vercel 平台](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme)進行部署。
-
-詳細部署說明請參考 [Next.js 部署文件](https://nextjs.org/docs/app/building-your-application/deploying)。
-
-## 📄 License
-
-本專案採用私有授權 (Private License)。
-
-## 🤝 貢獻
-
-歡迎提交 Issue 或 Pull Request 來改善本專案。
+通過提供智慧交通解決方案，我們希望能夠：
+- 減少碳排放
+- 優化交通效率
+- 促進綠色運輸
+- 提升生活品質
